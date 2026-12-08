@@ -1,0 +1,82 @@
+CSV: 100000 строк, 7063247 байт
+ current_user | current_database 
+--------------+------------------
+ team19       | idp
+(1 row)
+
+psql:load.sql:3: NOTICE:  foreign table "team19_ext" does not exist, skipping
+DROP FOREIGN TABLE
+psql:load.sql:4: NOTICE:  table "team19_daily" does not exist, skipping
+psql:load.sql:4: NOTICE:  table "team19_taxi" does not exist, skipping
+DROP TABLE
+psql:load.sql:17: NOTICE:  HEADER means that each one of the data files has a header row
+CREATE EXTERNAL TABLE
+psql:load.sql:20: NOTICE:  HEADER means that each one of the data files has a header row
+psql:load.sql:24: NOTICE:  HEADER means that each one of the data files has a header row
+SELECT 100000
+ csv_rows | external_rows | loaded_rows 
+----------+---------------+-------------
+   100000 |        100000 |      100000
+(1 row)
+
+ gp_segment_id | rows  
+---------------+-------
+             0 | 50357
+             1 | 49643
+(2 rows)
+
+ max_min_ratio 
+---------------
+         1.014
+(1 row)
+
+По поставщикам
+ vendor_id | trips | revenue_usd | avg_distance 
+-----------+-------+-------------+--------------
+         2 | 77128 |  2354513.50 |         4.29
+         1 | 22872 |   649866.92 |         3.90
+(2 rows)
+
+По районам посадки
+    borough    | trips | revenue_usd | avg_distance 
+---------------+-------+-------------+--------------
+ Manhattan     | 84717 |  1997917.31 |         2.80
+ Queens        | 13464 |   935125.50 |        12.88
+ Brooklyn      |  1087 |    35329.08 |         5.95
+ Unknown       |   508 |    24653.20 |         3.36
+ Bronx         |   191 |     8201.23 |         7.10
+ EWR           |    29 |     2803.86 |         0.59
+ Staten Island |     4 |      350.24 |         4.55
+(7 rows)
+
+SELECT 6
+ pickup_day | trips | revenue_usd | avg_distance 
+------------+-------+-------------+--------------
+ 2002-12-31 |     2 |        0.00 |         0.63
+ 2009-01-01 |     1 |        9.40 |         0.46
+ 2023-12-31 |    10 |      224.62 |         2.60
+ 2024-01-01 | 70495 |  2142721.65 |         4.23
+ 2024-01-02 | 29491 |   861406.75 |         4.15
+ 2024-01-03 |     1 |       18.00 |         1.41
+(6 rows)
+
+ days | daily_trips | daily_revenue_usd 
+------+-------------+-------------------
+    6 |      100000 |        3004380.42
+(1 row)
+
+ANALYZE
+ANALYZE
+  table_name  |  bytes  
+--------------+---------
+ team19_daily |  163840
+ team19_taxi  | 8552448
+(2 rows)
+
+DROP FOREIGN TABLE
+ external_removed 
+------------------
+ t
+(1 row)
+
+CSV удалён
